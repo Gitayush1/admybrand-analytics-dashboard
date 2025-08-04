@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { 
   Menu, 
   Bell, 
@@ -90,8 +90,37 @@ interface HeaderProps {
 
 export function Header({ onMenuClick, currentPage, exportData = [], exportElementId = 'dashboard-content' }: HeaderProps) {
   const [isExporting, setIsExporting] = useState<"pdf" | "csv" | null>(null)
-  const [unreadCount, setUnreadCount] = useState(notifications.filter(n => !n.read).length)
-  const [showNotifications, setShowNotifications] = useState(false)
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(
+    notifications.filter(n => !n.read).length
+  );
+  // Client-side only time display component
+  const ClientTime = () => {
+    const [currentTime, setCurrentTime] = useState('');
+    
+    useEffect(() => {
+      // Set initial time
+      const updateTime = () => {
+        setCurrentTime(
+          new Date().toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true
+          })
+        );
+      };
+      
+      updateTime();
+      
+      // Update time every second
+      const timer = setInterval(updateTime, 1000);
+      
+      return () => clearInterval(timer);
+    }, []);
+    
+    return <span className="text-xs text-muted-foreground">{currentTime}</span>;
+  };
 
   const handleExport = async (format: "pdf" | "csv") => {
     try {
@@ -279,6 +308,7 @@ export function Header({ onMenuClick, currentPage, exportData = [], exportElemen
                       Mark all as read
                     </Button>
                   )}
+                  <ClientTime />
                 </div>
               </div>
               
