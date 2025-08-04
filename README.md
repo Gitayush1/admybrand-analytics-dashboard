@@ -4,7 +4,7 @@ A modern, AI-powered analytics dashboard built with Next.js, TypeScript, and Tai
 
 ## 🚀 Live Demo
 
-[Deploy your project on Vercel/Netlify and add the link here]
+https://admybrand-analytics-dashboard-gray.vercel.app/
 
 ## ✨ Features
 
@@ -74,7 +74,7 @@ A modern, AI-powered analytics dashboard built with Next.js, TypeScript, and Tai
 1. **Clone the repository**
 
    ```bash
-   git clone [your-repo-url]
+   git clone https://github.com/Gitayush1/admybrand-analytics-dashboard
    cd admybrand-analytics-dashboard
    ```
 
@@ -92,6 +92,35 @@ A modern, AI-powered analytics dashboard built with Next.js, TypeScript, and Tai
 
 4. **Open your browser**
    Navigate to [http://localhost:3000](http://localhost:3000)
+
+## 🤖 AI Usage and Implementation
+
+### AI-Powered Features
+- **Code Generation**: Used AI to generate initial component templates and utility functions
+- **Bug Fixes**: Leveraged AI to identify and fix TypeScript and React issues
+- **Performance Optimization**: AI suggestions for optimizing component rendering and state management
+- **UI/UX Improvements**: AI-assisted design refinements and accessibility enhancements
+
+### Key AI-Assisted Implementations
+1. **Export Functionality**
+   - PDF and CSV export utilities
+   - Client-side data processing
+   - Error handling and user feedback
+
+2. **Notifications System**
+   - Real-time updates
+   - Unread count management
+   - Mark as read functionality
+
+3. **Theme Toggle**
+   - Dark/light mode switching
+   - System preference detection
+   - Smooth transitions
+
+4. **Responsive Layout**
+   - Mobile-first design
+   - Responsive breakpoints
+   - Adaptive components
 
 ## 📁 Project Structure
 
